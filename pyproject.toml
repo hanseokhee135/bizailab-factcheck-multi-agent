@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "factcheck-mas"
+version = "0.1.0"
+description = "Claim-first, evidence-centered, conflict-triggered multi-agent fact checking"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Codex" }]
+dependencies = [
+  "openai>=1.75.0",
+  "pydantic>=2.8.0",
+  "typer>=0.12.3",
+  "rich>=13.7.1",
+  "tenacity>=8.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.6.0",
+  "mypy>=1.11.0",
+  "types-requests>=2.32.0.20240712",
+]
+eval = [
+  "datasets>=2.21.0",
+  "scikit-learn>=1.5.0",
+]
+
+[project.scripts]
+factcheck-mas = "factcheck_mas.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/factcheck_mas"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"
